@@ -319,6 +319,10 @@ main > :first-child { margin-top: 0; }
   .three > div { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: center; }
   .three h3 { margin: 0; }
 }
+/* too narrow for level heads above the parts of a run: they stand upright */
+@media (min-width: 56rem) and (max-width: 73.99rem) {
+  .form:not(.calc, .reading) .h:not(.run-h, .sum-h) { writing-mode: vertical-rl; transform: rotate(180deg); align-self: end; justify-self: start; white-space: nowrap; padding: .3rem 0 0; margin-left: .15rem; }
+}
 @media (min-width: 74rem) {
   .agents, .tools { columns: 3; }
   .hooks { grid-template-columns: repeat(4, 1fr); }
