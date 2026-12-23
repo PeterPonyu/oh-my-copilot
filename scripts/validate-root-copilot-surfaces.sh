@@ -322,21 +322,19 @@ validate_cross_host_benchmark_boundary() {
     return
   fi
 
-  require_file apps/cross-host-benchmark-site/app/layout.tsx
-  require_file apps/cross-host-benchmark-site/app/page.tsx
-  require_file apps/cross-host-benchmark-site/app/methodology/page.tsx
-  require_file apps/cross-host-benchmark-site/app/history/page.tsx
+  require_file apps/cross-host-benchmark-site/build.mjs
+  require_file apps/cross-host-benchmark-site/data.mjs
   require_file apps/cross-host-benchmark-site/generated/manifest.json
 
-  require_contains "cross-host app layout frames evidence-oriented presentation" \
-    'benchmark evidence|Cross-host benchmark evidence|reporting-comparable' \
-    apps/cross-host-benchmark-site/app/layout.tsx
-  require_contains "cross-host overview keeps repo-native benchmark wording" \
-    'repo-native|isolated presentation boundary|reporting-comparable' \
-    apps/cross-host-benchmark-site/app/page.tsx
-  require_contains "cross-host methodology route explains comparability classes" \
+  require_contains "cross-host data keeps the comparability classes" \
     'outcome-comparable|reporting-comparable|not-comparable' \
-    apps/cross-host-benchmark-site/app/methodology/page.tsx
+    apps/cross-host-benchmark-site/generated/manifest.json
+  require_contains "cross-host overview says that each project has its own checklist" \
+    'different checklists' \
+    apps/cross-host-benchmark-site/build.mjs
+  require_contains "cross-host methodology page explains the comparability classes" \
+    'comparisonPolicy\.allowedComparabilityClasses' \
+    apps/cross-host-benchmark-site/build.mjs
 }
 
 validate_ci_wiring() {

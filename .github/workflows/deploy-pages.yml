@@ -25,27 +25,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10.33.0
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
-          cache-dependency-path: apps/cross-host-benchmark-site/pnpm-lock.yaml
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
-
-      - name: Set up Node.js for scripts
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
 
       # The cross-host benchmark data is harvested manually and committed to
       # the repository (apps/cross-host-benchmark-site/generated/). A harvest
@@ -58,17 +46,14 @@ jobs:
       - name: Validate committed benchmark data
         run: node scripts/validate-cross-host-benchmark-data.mjs --app-root apps/cross-host-benchmark-site
 
-      - name: Install site dependencies
+      # The site has no dependencies, so there is nothing to install.
+      - name: Build the pages
         working-directory: apps/cross-host-benchmark-site
-        run: pnpm install --frozen-lockfile
+        run: npm run build
 
-      - name: Verify site workspace
+      - name: Compare the pages with the data and the plugin files
         working-directory: apps/cross-host-benchmark-site
-        run: pnpm test
-
-      - name: Build static export
-        working-directory: apps/cross-host-benchmark-site
-        run: pnpm build
+        run: npm test
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -167,15 +167,9 @@ validate_cross_host_benchmark_site() {
     scripts/harvest-cross-host-benchmark-data.mjs \
     scripts/validate-cross-host-benchmark-data.mjs \
     apps/cross-host-benchmark-site/package.json \
-    apps/cross-host-benchmark-site/app/layout.tsx \
-    apps/cross-host-benchmark-site/app/page.tsx \
-    apps/cross-host-benchmark-site/app/methodology/page.tsx \
-    apps/cross-host-benchmark-site/app/history/page.tsx \
-    apps/cross-host-benchmark-site/src/lib/adapters/copilot.ts \
-    apps/cross-host-benchmark-site/src/lib/adapters/cursor.ts \
-    apps/cross-host-benchmark-site/src/lib/generated.ts \
-    apps/cross-host-benchmark-site/src/lib/presentation/contracts.ts \
-    apps/cross-host-benchmark-site/src/lib/presentation/primitives.ts \
+    apps/cross-host-benchmark-site/build.mjs \
+    apps/cross-host-benchmark-site/data.mjs \
+    apps/cross-host-benchmark-site/test/site.test.mjs \
     apps/cross-host-benchmark-site/generated/manifest.json \
     apps/cross-host-benchmark-site/generated/copilot-snapshots.json \
     apps/cross-host-benchmark-site/generated/cursor-snapshots.json
@@ -183,15 +177,15 @@ validate_cross_host_benchmark_site() {
     require_file "$path"
   done
 
-  require_contains "cross-host app overview preserves isolated presentation boundary" \
-    'isolated presentation boundary|reporting-comparable|repo-native' \
-    "$ROOT/apps/cross-host-benchmark-site/app/page.tsx"
-  require_contains "cross-host methodology route names comparability classes" \
-    'reporting-comparable|outcome-comparable|not-comparable' \
-    "$ROOT/apps/cross-host-benchmark-site/app/methodology/page.tsx"
-  require_contains "cross-host presentation primitives preserve repo-native warning" \
-    'reporting-comparable|repo-native|mechanism-equivalent' \
-    "$ROOT/apps/cross-host-benchmark-site/src/lib/presentation/primitives.ts"
+  require_contains "cross-host overview says that the two totals are not compared" \
+    'cannot be weighed against each other' \
+    "$ROOT/apps/cross-host-benchmark-site/build.mjs"
+  require_contains "cross-host methodology page names the comparability classes of the data" \
+    'comparisonPolicy\.allowedComparabilityClasses' \
+    "$ROOT/apps/cross-host-benchmark-site/build.mjs"
+  require_contains "cross-host data reader stops when the points of a run do not add up" \
+    'do not add up' \
+    "$ROOT/apps/cross-host-benchmark-site/data.mjs"
 
   node "$ROOT/scripts/validate-cross-host-benchmark-data.mjs" --app-root "$ROOT/apps/cross-host-benchmark-site" >/dev/null
   log "cross-host benchmark site files exist and generated data validates"

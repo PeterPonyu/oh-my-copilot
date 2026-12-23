@@ -10,28 +10,29 @@ bounded() { printf 'bounded: %s\n' "$*"; }
 
 SITE_ROOT="apps/cross-host-benchmark-site"
 WORKFLOW=".github/workflows/deploy-pages.yml"
-EXPORT_HTML="$SITE_ROOT/out/index.html"
+OUT="$SITE_ROOT/out"
 
 if [[ ! -d "$SITE_ROOT" ]]; then
-  bounded "no checked-in Pages app found at $SITE_ROOT; flagship landing proof remains inactive"
+  bounded "no checked-in Pages site found at $SITE_ROOT; nothing to check"
   exit 0
 fi
 
-required_app_files=(
+required_site_files=(
   "$SITE_ROOT/package.json"
-  "$SITE_ROOT/pnpm-lock.yaml"
-  "$SITE_ROOT/pnpm-workspace.yaml"
-  "$SITE_ROOT/eslint.config.mjs"
-  "$SITE_ROOT/tsconfig.json"
-  "$SITE_ROOT/next-env.d.ts"
-  "$SITE_ROOT/next.config.ts"
-  "$SITE_ROOT/app/layout.tsx"
-  "$SITE_ROOT/app/page.tsx"
-  "$SITE_ROOT/app/methodology/page.tsx"
-  "$SITE_ROOT/app/history/page.tsx"
+  "$SITE_ROOT/build.mjs"
+  "$SITE_ROOT/data.mjs"
+  "$SITE_ROOT/test/site.test.mjs"
+  "$SITE_ROOT/static/site.css"
+  "$SITE_ROOT/static/site.js"
+  "$SITE_ROOT/static/theme.js"
+  "$SITE_ROOT/static/icon.svg"
+  "$SITE_ROOT/static/fonts/OFL.txt"
+  "$SITE_ROOT/generated/manifest.json"
+  "$SITE_ROOT/generated/copilot-snapshots.json"
+  "$SITE_ROOT/generated/cursor-snapshots.json"
 )
 
-for path in "${required_app_files[@]}"; do
+for path in "${required_site_files[@]}"; do
   [[ -f "$path" ]] || fail "missing required Pages file: $path"
   log "$path"
 done
@@ -39,51 +40,39 @@ done
 [[ -f "$WORKFLOW" ]] || fail "missing Pages deploy workflow: $WORKFLOW"
 log "$WORKFLOW"
 
-grep -Eq "output:\s*'export'|output:\s*\"export\"" "$SITE_ROOT/next.config.ts" \
-  || fail "next.config.ts must keep output: 'export'"
-log "next.config.ts keeps static export output"
-
 grep -Eq 'actions/upload-pages-artifact@v[0-9]+' "$WORKFLOW" \
   || fail "deploy workflow must use actions/upload-pages-artifact"
 grep -Eq 'actions/deploy-pages@v[0-9]+' "$WORKFLOW" \
   || fail "deploy workflow must use actions/deploy-pages"
-grep -q "$SITE_ROOT/out" "$WORKFLOW" \
-  || fail "deploy workflow must upload $SITE_ROOT/out"
-log "deploy workflow uses official Pages artifact/deploy actions"
+grep -q "$OUT" "$WORKFLOW" \
+  || fail "deploy workflow must upload $OUT"
+grep -q 'validate-cross-host-benchmark-data\.mjs' "$WORKFLOW" \
+  || fail "deploy workflow must validate the benchmark data before it builds the site"
+log "deploy workflow validates the data and uses official Pages artifact/deploy actions"
 
-if [[ -f "$EXPORT_HTML" ]]; then
-  log "$EXPORT_HTML"
+# The build has no dependencies and takes about a second, so the pages themselves are checked.
+node "$SITE_ROOT/build.mjs" >/dev/null || fail "the site does not build: node $SITE_ROOT/build.mjs"
+for page in index.html history/index.html methodology/index.html 404.html history.html methodology.html; do
+  [[ -f "$OUT/$page" ]] || fail "missing page: $OUT/$page"
+  log "$OUT/$page"
+done
 
-  grep -qi 'oh-my-copilot' "$EXPORT_HTML" \
-    || fail "exported landing HTML must lead with oh-my-copilot naming"
-  grep -qi '>Methodology<' "$EXPORT_HTML" \
-    || fail "exported landing HTML must keep a visible Methodology link"
-  grep -qi '>History<' "$EXPORT_HTML" \
-    || fail "exported landing HTML must keep a visible History link"
-  grep -qi '>Benchmark docs<' "$EXPORT_HTML" \
-    || fail "exported landing HTML must keep a visible Benchmark docs link"
-  grep -qi '>References<' "$EXPORT_HTML" \
-    || fail "exported landing HTML must keep a visible References link"
-  grep -qi 'oh-my-cursor' "$EXPORT_HTML" \
-    || fail "exported landing HTML must include the sibling oh-my-cursor link"
-  grep -qi 'reporting-comparable' "$EXPORT_HTML" \
-    || fail "exported landing HTML must preserve reporting-comparable framing"
-  log "exported landing HTML preserves required naming, proof links, sibling link, and reporting-comparable wording"
-else
-  bounded "missing exported landing HTML: $EXPORT_HTML; falling back to source assertions"
-  grep -q 'oh-my-copilot' "$SITE_ROOT/app/layout.tsx" \
-    || fail "layout.tsx must lead with oh-my-copilot naming"
-  grep -q 'Methodology' "$SITE_ROOT/app/layout.tsx" \
-    || fail "layout.tsx must expose the Methodology route"
-  grep -q 'History' "$SITE_ROOT/app/layout.tsx" \
-    || fail "layout.tsx must expose the History route"
-  grep -q 'Benchmark docs' "$SITE_ROOT/app/layout.tsx" \
-    || fail "layout.tsx must expose the Benchmark docs link"
-  grep -q 'References' "$SITE_ROOT/app/layout.tsx" \
-    || fail "layout.tsx must expose the References link"
-  grep -q 'Sibling: oh-my-cursor' "$SITE_ROOT/app/layout.tsx" \
-    || fail "layout.tsx must expose the sibling oh-my-cursor link"
-  grep -q 'reporting-comparable' "$SITE_ROOT/app/page.tsx" \
-    || fail "page.tsx must preserve reporting-comparable framing"
-  log "source files preserve required naming, links, sibling context, and reporting-comparable wording"
-fi
+grep -q '<h1>.*oh-my-copilot' "$OUT/index.html" \
+  || fail "front page must lead with the name oh-my-copilot"
+grep -q 'href="methodology/"' "$OUT/index.html" \
+  || fail "front page must link to the methodology page"
+grep -q 'href="history/"' "$OUT/index.html" \
+  || fail "front page must link to the history page"
+grep -q '>Benchmark docs<' "$OUT/index.html" \
+  || fail "front page must keep the Benchmark docs link"
+grep -q '>References<' "$OUT/index.html" \
+  || fail "front page must keep the References link"
+grep -q 'https://peterponyu.github.io/oh-my-cursor/' "$OUT/index.html" \
+  || fail "front page must link to the sister project oh-my-cursor"
+grep -q 'cannot be weighed against each other' "$OUT/index.html" \
+  || fail "front page must say that the totals of the two projects are not compared"
+for label in outcome-comparable reporting-comparable not-comparable; do
+  grep -q "$label" "$OUT/methodology/index.html" \
+    || fail "methodology page must name the class $label"
+done
+log "pages keep their addresses, links, sister project and the limits of the comparison"

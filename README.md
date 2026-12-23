@@ -2,6 +2,9 @@
 
 A Copilot CLI-native power pack for GitHub Copilot CLI: 22 agents, 44 skills, 43 typed slash commands, 4 hook events, and a 41-tool MCP server — installed as a single plugin.
 
+The [website](https://peterponyu.github.io/oh-my-copilot/) shows which command calls which agent, lists everything the
+plugin contains, and has the recorded benchmark runs.
+
 ## What you get
 
 - **Typed slash commands** — `/omcp:autopilot`, `/omcp:ralph`, `/omcp:ulw-loop`, `/omcp:hyperplan`, `/omcp:wiki`, `/omcp:build-fix`, `/omcp:git-master`, `/omcp:cancel`, ... 43 user-invocable routes that the LLM can resolve at the `❯` prompt.
