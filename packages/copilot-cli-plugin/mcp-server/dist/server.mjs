@@ -19044,10 +19044,10 @@ var package_default = {
     "build:bundle": "esbuild server.mjs --bundle --platform=node --target=node22 --format=esm --outfile=dist/server.mjs"
   },
   dependencies: {
-    "@modelcontextprotocol/sdk": "^1.18.0"
+    "@modelcontextprotocol/sdk": "1.32.3"
   },
   devDependencies: {
-    esbuild: "^0.28.0"
+    esbuild: "0.28.2"
   }
 };
 
