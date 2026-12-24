@@ -329,8 +329,8 @@ validate_cross_host_benchmark_boundary() {
   require_contains "cross-host data keeps the comparability classes" \
     'outcome-comparable|reporting-comparable|not-comparable' \
     apps/cross-host-benchmark-site/generated/manifest.json
-  require_contains "cross-host overview says that each project has its own checklist" \
-    'different checklists' \
+  require_contains "cross-host method page describes the scripts of each project" \
+    'own scripts, checks and points' \
     apps/cross-host-benchmark-site/build.mjs
   require_contains "cross-host methodology page explains the comparability classes" \
     'comparisonPolicy\.allowedComparabilityClasses' \

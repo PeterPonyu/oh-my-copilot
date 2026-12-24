@@ -246,7 +246,7 @@ copilot plugin install ./packages/copilot-cli-plugin</code></pre>${copy('the thr
 </section>
 <section id="scope" aria-labelledby="h-scope">
 <h2 id="h-scope">Scope</h2>
-<p>The plugin is made for Copilot CLI, the assistant in the terminal, and uses its agents, typed commands, hooks and MCP support. <a href="${file('docs/known-limitations.md')}">Known limitations</a></p>
+<p>The plugin is made for Copilot CLI, the assistant in the terminal, and uses its agents, commands, hooks and MCP support.</p>
 <p>Plugin for the Cursor editor: <a href="${SISTER}">oh-my-cursor</a>.</p>
 <h3 id="documents">Documents</h3>
 <ul class="docs">

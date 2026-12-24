@@ -177,8 +177,8 @@ validate_cross_host_benchmark_site() {
     require_file "$path"
   done
 
-  require_contains "cross-host overview says that the two totals are not compared" \
-    'cannot be weighed against each other' \
+  require_contains "cross-host method page describes the scales of the totals" \
+    'belong to separate scales' \
     "$ROOT/apps/cross-host-benchmark-site/build.mjs"
   require_contains "cross-host methodology page names the comparability classes of the data" \
     'comparisonPolicy\.allowedComparabilityClasses' \

@@ -47,7 +47,7 @@ Overlap with `validate-power-surfaces.sh`: benchmark site file-presence (minor);
 Validates the GitHub Pages deployment surface for `apps/cross-host-benchmark-site`. Unique assertions:
 - `.github/workflows/deploy-pages.yml` validates the benchmark data, uses `actions/upload-pages-artifact` and `actions/deploy-pages` and uploads `apps/cross-host-benchmark-site/out`.
 - Builds the site (`node apps/cross-host-benchmark-site/build.mjs`, no dependencies) and checks that all addresses exist.
-- `out/index.html` preserves the `oh-my-copilot` heading, the links (methodology, history, Benchmark docs, References, sister project `oh-my-cursor`) and the sentence that the two totals are not compared; `out/methodology/index.html` names the three comparability classes.
+- `out/index.html` preserves the `oh-my-copilot` heading, the links (methodology, history, Benchmark docs, References, `oh-my-cursor`); `out/methodology/index.html` names the three comparability classes.
 - Exits cleanly (bounded) if `apps/cross-host-benchmark-site` dir is absent.
 
 Overlap: `validate-power-surfaces.sh` checks source file presence and the comparability wording in `build.mjs`. The deploy-workflow assertions are not duplicated anywhere.
