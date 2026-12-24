@@ -50,11 +50,11 @@ test('the points of every check on the method page are those of the data', () =>
   }
 });
 
-test('how far two results may be compared is said on the pages', () => {
+test('the pages name the comparability class of the runs', () => {
   const { comparisonPolicy } = json('manifest.json');
   for (const label of comparisonPolicy.allowedComparabilityClasses) assert.ok(text(method).includes(label), label);
   assert.ok(method.includes(`<b>${comparisonPolicy.currentPairingClass}</b>`));
-  assert.ok(text(front).includes('cannot be weighed against each other'));
+  assert.ok(text(front).includes('separate checklists'));
 });
 
 test('the front page lists what is in the plugin', () => {
@@ -103,7 +103,7 @@ test('head of every page', () => {
   }
 });
 
-test('nothing is loaded from another host, and nothing private is published', () => {
+test('nothing is loaded from another host, no local paths', () => {
   for (const f of files.filter((n) => /\.(html|css|js|svg|txt)$/.test(n))) {
     const t = read(f);
     assert.doesNotMatch(t, /<(?:script|img|iframe)[^>]+src="(?:https?:)?\/\//, f);

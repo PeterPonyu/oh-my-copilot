@@ -1,9 +1,8 @@
 # oh-my-copilot
 
-A Copilot CLI-native power pack for GitHub Copilot CLI: 22 agents, 44 skills, 43 typed slash commands, 4 hook events, and a 41-tool MCP server — installed as a single plugin.
+A plugin for GitHub Copilot CLI with 22 agents, 44 skills, 43 typed slash commands, 4 hook events, and a 41-tool MCP server.
 
-The [website](https://peterponyu.github.io/oh-my-copilot/) shows which command calls which agent, lists everything the
-plugin contains, and has the recorded benchmark runs.
+Website with the command reference and benchmark runs: <https://peterponyu.github.io/oh-my-copilot/>
 
 ## What you get
 

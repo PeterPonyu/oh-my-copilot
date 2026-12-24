@@ -80,7 +80,7 @@ if (board) {
     const p = document.createElement('p');
     const name = document.createElement('b');
     name.textContent = b.dataset.agent;
-    p.append(name, ` ${b.dataset.text}. Called by ${b.dataset.by} of the commands.`);
+    p.append(name, ` ${b.dataset.text}. Called by ${b.dataset.by} commands.`);
     say.replaceChildren(p);
   };
   names.forEach((b) => b.addEventListener('click', () => pick(b)));

@@ -23,49 +23,49 @@ function frontMatter(text) {
 // Shorter wording for some descriptions. The key is the text in the file: when a file changes, its new text is shown.
 const PLAIN = {
   // commands
-  'Full autonomous pipeline — spec → plan → implement → QA → validate, end-to-end': 'The whole way by itself: spec, plan, code, tests, final check',
-  'Socratic interview with mathematical ambiguity gating — refuses to proceed until clarity threshold is met': 'Asks questions about a vague idea until the answers are clear enough',
-  'Run repository docs checks and emit explicit evidence before completion.': 'Runs the repository’s document checks and shows the evidence before it finishes',
-  'Adversarial 5-member planning (cross-critique → distill → mandatory planner handoff)': 'Five members criticise each other’s plans, distil them and hand over to the planner',
-  'Scan a repository for parity-risk and over-scope wording.': 'Looks for wording that promises parity with other tools or goes beyond the scope',
-  'PRD-driven persistence loop — iterate story-by-story with reviewer verification until done': 'Works through a requirements list story by story, with a reviewer’s check, until done',
-  'Consensus planning — Planner / Architect / Critic loop until APPROVE, emits plan to .omcp/plans/': 'Planner, architect and critic go round until the plan is approved',
+  'Full autonomous pipeline — spec → plan → implement → QA → validate, end-to-end': 'Complete pipeline: specification, plan, code, tests and final check',
+  'Socratic interview with mathematical ambiguity gating — refuses to proceed until clarity threshold is met': 'Interview that clarifies the requirements of an idea',
+  'Run repository docs checks and emit explicit evidence before completion.': 'Runs the documentation checks of the repository and reports the evidence',
+  'Adversarial 5-member planning (cross-critique → distill → mandatory planner handoff)': 'Five agents criticise each other’s plans and pass the result to the planner',
+  'Scan a repository for parity-risk and over-scope wording.': 'Checks documentation for claims about parity with other tools',
+  'PRD-driven persistence loop — iterate story-by-story with reviewer verification until done': 'Implements a requirements list story by story, with a review of each story',
+  'Consensus planning — Planner / Architect / Critic loop until APPROVE, emits plan to .omcp/plans/': 'Planner, architect and critic iterate until the plan is approved',
   'Autonomous evolutionary code improvement engine with tournament selection': 'Improves code over several generations, with a tournament to select the best',
   'N coordinated agents in parallel via native team primitives — TeamCreate / TaskCreate / SendMessage': 'Several coordinated agents in parallel, with shared tasks and messages',
-  'Evidence-driven tracing lane that orchestrates competing tracer hypotheses via Copilot CLI custom-agent delegation': 'Traces a cause: rival hypotheses are given to separate agents and weighed by evidence',
-  'QA cycling workflow - test, verify, fix, repeat until goal met': 'Test, verify, fix, and again until the goal is met',
+  'Evidence-driven tracing lane that orchestrates competing tracer hypotheses via Copilot CLI custom-agent delegation': 'Traces a cause: separate agents test competing hypotheses',
+  'QA cycling workflow - test, verify, fix, repeat until goal met': 'Repeats test, verification and fix until the goal is met',
   'Parallel execution engine for high-throughput task completion': 'Works on many tasks in parallel',
-  'Ultrawork loop with Oracle verification — parallel routing + mandatory verifier gate': 'The ultrawork loop, with a verifier’s check that cannot be skipped',
-  'Clean AI-generated code slop with a regression-safe, deletion-first workflow and optional reviewer-only mode': 'Cleans up machine-written code: deletes first, guards against regressions, can also only review',
-  'Process-first advisor routing — query Claude, Codex, or Gemini via `/omcp:ask` with artifact capture': 'Asks Claude, Codex or Gemini and keeps the answer as a file',
-  'Stateful single-mission improvement loop with strict evaluator contract, markdown decision logs, and max-runtime stop behavior': 'Improvement loop for one mission, with a strict evaluator, a decision log and a maximum run time',
-  'End an active orchestration mode (autopilot, ralph, ralplan, team, ultrawork, ultraqa, sciomc) and clean its state': 'Ends a mode that is still running, such as autopilot, ralph or team, and clears its state',
+  'Ultrawork loop with Oracle verification — parallel routing + mandatory verifier gate': 'Ultrawork loop with a mandatory verifier check',
+  'Clean AI-generated code slop with a regression-safe, deletion-first workflow and optional reviewer-only mode': 'Cleans up generated code with regression tests; optional review-only mode',
+  'Process-first advisor routing — query Claude, Codex, or Gemini via `/omcp:ask` with artifact capture': 'Asks Claude, Codex or Gemini and saves the answer to a file',
+  'Stateful single-mission improvement loop with strict evaluator contract, markdown decision logs, and max-runtime stop behavior': 'Improvement loop for one goal, with an evaluator, a decision log and a maximum run time',
+  'End an active orchestration mode (autopilot, ralph, ralplan, team, ultrawork, ultraqa, sciomc) and clean its state': 'Ends an active mode such as autopilot, ralph or team and clears its state',
   'Tri-model orchestration — Claude + Codex + Gemini in parallel, then Claude synthesizes': 'Claude, Codex and Gemini in parallel; Claude then combines the answers',
-  'CLI-team runtime for claude, codex, or gemini workers in tmux panes when you need process-based parallel execution': 'Claude, Codex or Gemini workers in tmux panes, each a process of its own',
-  'Configure notification integrations (Telegram, Discord, Slack) via natural language': 'Sets up notifications by Telegram, Discord or Slack, in plain words',
-  '2-stage pipeline: trace (causal investigation) -> deep-interview (requirements crystallization) with 3-point injection': 'Two stages: trace the cause, then an interview about the requirements',
+  'CLI-team runtime for claude, codex, or gemini workers in tmux panes when you need process-based parallel execution': 'Claude, Codex or Gemini workers as separate processes in tmux panes',
+  'Configure notification integrations (Telegram, Discord, Slack) via natural language': 'Sets up notifications by Telegram, Discord or Slack',
+  '2-stage pipeline: trace (causal investigation) -> deep-interview (requirements crystallization) with 3-point injection': 'Two stages: causal analysis, then a requirements interview',
   'Deep codebase initialization with hierarchical AGENTS.md documentation': 'Documents a codebase with an AGENTS.md at each level of its folders',
   'Invoke parallel document-specialist agents for external web searches and documentation lookup': 'Searches the web and outside documentation with several document specialists in parallel',
-  'Configure the OMC HUD statusline (Claude Code only — has no effect in Copilot CLI)': 'Sets up a status line for Claude Code; it has no effect in Copilot CLI',
+  'Configure the OMC HUD statusline (Claude Code only — has no effect in Copilot CLI)': 'Sets up a status line for Claude Code (not used by Copilot CLI)',
   'Persistence loop that keeps working a task until acceptance criteria pass and a reviewer signs off.': 'Keeps working on a task until the acceptance criteria pass and a reviewer agrees',
-  'Extract a learned skill from the current conversation and persist it as a reusable artifact': 'Takes what was learned in this conversation and keeps it as a skill',
+  'Extract a learned skill from the current conversation and persist it as a reusable artifact': 'Saves a method from the current conversation as a skill',
   'Configure popular MCP servers for enhanced agent capabilities': 'Sets up popular MCP servers for the agents',
-  'Worktree-first dev environment manager for issues, PRs, and features with optional tmux sessions': 'A Git worktree for each issue, pull request or feature, with tmux sessions if wanted',
+  'Worktree-first dev environment manager for issues, PRs, and features with optional tmux sessions': 'A Git worktree for each issue, pull request or feature, with optional tmux sessions',
   'Generic release assistant — analyzes repo release rules, caches them in .omcp/RELEASE_RULE.md, then guides the release': 'Reads the release rules of a repository, keeps them in .omcp/RELEASE_RULE.md and guides the release',
-  'Review reusable project knowledge and route it to project-memory, rules, notepad, wiki, shared memory, or durable docs': 'Sorts what is worth keeping into project memory, rules, notepad, wiki, shared memory or documents',
-  'Orchestrate parallel scientist agents for comprehensive analysis with AUTO mode': 'Runs several scientist agents in parallel on one analysis, with an AUTO mode',
-  'Use first for install/update routing — sends setup, doctor, or MCP requests to the correct omcp setup flow': 'Use it first: sends set-up, doctor or MCP requests to the right set-up step',
+  'Review reusable project knowledge and route it to project-memory, rules, notepad, wiki, shared memory, or durable docs': 'Files project knowledge in project memory, rules, notepad, wiki, shared memory or documents',
+  'Orchestrate parallel scientist agents for comprehensive analysis with AUTO mode': 'Runs several scientist agents in parallel on one analysis',
+  'Use first for install/update routing — sends setup, doctor, or MCP requests to the correct omcp setup flow': 'Entry point for set-up, diagnosis and MCP configuration',
   'Manage local skills - list, add, remove, search, edit, setup wizard': 'Manages local skills: list, add, remove, search, edit, set-up wizard',
   'Turn a repeatable workflow from the current session into a reusable omcp skill draft': 'Turns a workflow from this session into the draft of a skill',
   'Structured visual QA verdict for screenshot-to-reference comparisons': 'Compares a screenshot with a reference picture and gives a structured verdict',
-  'Persistent markdown knowledge base that compounds across sessions (add / read / list / query / lint / ingest / delete)': 'Notes in Markdown that grow from session to session: add, read, list, query, lint, ingest, delete',
+  'Persistent markdown knowledge base that compounds across sessions (add / read / list / query / lint / ingest / delete)': 'Persistent Markdown notes: add, read, list, query, lint, ingest, delete',
   'Agentic memory system for writers - track characters, relationships, scenes, and themes': 'Memory for writers: characters, relationships, scenes and themes',
   'Atomic commits, safe rebases, and history management with project commit-style detection': 'Atomic commits, safe rebases and history work, in the commit style of the project',
   'Fix build, typecheck, or compile errors with minimal changes until the build is green': 'Fixes build, type and compile errors with minimal changes until the build is green',
   'Root-cause analysis with hypothesis tracking and smallest-fix output.': 'Finds the root cause, keeps track of the hypotheses and proposes the smallest fix',
   'Strategic planning workflow that scopes a task before any code is written.': 'Sets the scope of a task before any code is written',
   'Severity-rated code review pass for pending changes or a specified diff.': 'Reviews pending changes or a given diff and rates each finding by severity',
-  'Verify that a change really works before you claim completion': 'Checks that a change really works before anyone says it is done',
+  'Verify that a change really works before you claim completion': 'Verifies a change before completion',
   // agents
   'Pre-planning consultant for requirements analysis (READ-ONLY)': 'Analyses the requirements before planning (read-only)',
   'Strategic Architecture & Debugging Advisor (READ-ONLY)': 'Advises on architecture and debugging (read-only)',
@@ -78,15 +78,15 @@ const PLAIN = {
   'Focused task executor for implementation work': 'Writes the code for one task at a time',
   'Codebase search specialist for finding files and code patterns (READ-ONLY)': 'Finds files and code patterns in the codebase (read-only)',
   'Git expert for atomic commits, rebasing, and history management with style detection': 'Atomic commits, rebasing and history work, in the style of the project',
-  'Strategic planning consultant with interview workflow': 'Asks what is wanted and makes the plan',
+  'Strategic planning consultant with interview workflow': 'Clarifies the task and writes the plan',
   'Interactive CLI testing specialist using tmux for session management': 'Tests command-line programs interactively, in tmux sessions',
-  'Source-ground a Copilot capability claim and separate evidence from inference.': 'Finds the source for a claim about Copilot and separates evidence from inference',
+  'Source-ground a Copilot capability claim and separate evidence from inference.': 'Finds the sources of statements about Copilot features',
   'Data analysis and research execution specialist': 'Analyses data and carries out research',
   'Security vulnerability detection specialist (OWASP Top 10, secrets, unsafe patterns)': 'Looks for security holes: OWASP Top 10, secrets, unsafe patterns',
-  'Top-tier orchestrator agent that classifies intent, delegates aggressively to specialists, parallelizes independent work, and treats verifier evidence as non-negotiable': 'Works out what is wanted, delegates to the other agents, runs independent work in parallel and insists on the verifier’s evidence',
+  'Top-tier orchestrator agent that classifies intent, delegates aggressively to specialists, parallelizes independent work, and treats verifier evidence as non-negotiable': 'Orchestrator: classifies the request, delegates to the other agents and runs independent work in parallel',
   'Test strategy, integration/e2e coverage, flaky test hardening, TDD workflows': 'Test strategy, integration and end-to-end tests, flaky tests, test-first work',
-  'Evidence-driven causal tracing with competing hypotheses, evidence for/against, uncertainty tracking, and next-probe recommendations': 'Traces causes: rival hypotheses, evidence for and against, what to probe next',
-  'Verification strategy, evidence-based completion checks, test adequacy': 'Checks by evidence whether the work is complete and tested well enough',
+  'Evidence-driven causal tracing with competing hypotheses, evidence for/against, uncertainty tracking, and next-probe recommendations': 'Causal analysis with competing hypotheses and evidence',
+  'Verification strategy, evidence-based completion checks, test adequacy': 'Checks completeness and test coverage of the work',
   'Technical documentation writer for README, API docs, and comments': 'Writes README files, API documents and comments',
 };
 const line = (text) => {
@@ -99,8 +99,8 @@ const line = (text) => {
 // The order in which agents come into a job: planning, writing, finding out, checking.
 const ROLES = [
   ['Plan', ['analyst', 'planner', 'architect', 'critic']],
-  ['Write and repair', ['executor', 'debugger', 'designer', 'writer', 'code-simplifier', 'git-master']],
-  ['Find out', ['explore', 'research', 'document-specialist', 'scientist', 'tracer']],
+  ['Implement', ['executor', 'debugger', 'designer', 'writer', 'code-simplifier', 'git-master']],
+  ['Research', ['explore', 'research', 'document-specialist', 'scientist', 'tracer']],
   ['Check', ['verifier', 'reviewer', 'code-reviewer', 'security-reviewer', 'test-engineer', 'qa-tester']],
   ['Lead', ['sisyphus']],
 ];
@@ -109,7 +109,7 @@ const AGENT_ORDER = ROLES.flatMap(([, names]) => names);
 const WITH_AGENTS = [
   ['Plan', ['deep-interview', 'ralplan', 'plan', 'hyperplan']],
   ['Build', ['autopilot', 'ralph', 'team', 'ultrawork', 'ulw-loop', 'self-improve']],
-  ['Find a fault', ['debug', 'trace', 'build-fix']],
+  ['Debug', ['debug', 'trace', 'build-fix']],
   ['Check', ['verify', 'review', 'ultraqa', 'docs-ship', 'parity-guard']],
   ['Commit', ['git-master']],
 ];
@@ -118,8 +118,8 @@ const WITHOUT_AGENTS = [
   ['Loops and research', ['iterate-loop', 'deep-dive', 'external-context', 'sciomc', 'autoresearch']],
   ['Stop', ['cancel']],
   ['Other assistants', ['ask', 'ccg', 'cli-teams']],
-  ['Tidy up and release', ['ai-slop-cleaner', 'visual-verdict', 'project-session-manager', 'release']],
-  ['Set up', ['setup', 'mcp-setup', 'configure-notifications', 'deepinit', 'hud']],
+  ['Clean-up and release', ['ai-slop-cleaner', 'visual-verdict', 'project-session-manager', 'release']],
+  ['Set-up', ['setup', 'mcp-setup', 'configure-notifications', 'deepinit', 'hud']],
 ];
 function group(things, plan) {
   const left = new Map(things.map((c) => [c.name, c]));
@@ -129,20 +129,20 @@ function group(things, plan) {
 }
 
 const HOOKS = {
-  sessionStart: 'Starts the event log and notes which modes of an earlier session are still active.',
-  preToolUse: 'Compares each tool call with a list of patterns and refuses a match, for example an AWS key, a private SSH key or rm -rf /. It is a trip-wire, and the script itself says it is no security boundary.',
-  postToolUse: 'Adds the tool call to the log, keeps a trace of a failed one, and records the project rules that apply to the file just touched.',
+  sessionStart: 'Starts the event log and records modes that are still active from an earlier session.',
+  preToolUse: 'Compares each tool call with a pattern list and blocks matches such as an AWS key, a private SSH key or rm -rf /.',
+  postToolUse: 'Logs the tool call, traces failed calls and records the project rules of the edited file.',
   sessionEnd: 'Closes the log and removes notepad entries older than seven days, except those marked as priority.',
 };
 const TOOLS = [
   ['state', 'JSON values and running modes in .omcp/state/'],
-  ['notepad', 'short notes for the work at hand, .omcp/notepad.md'],
-  ['project_memory', 'lasting facts and instructions, .omcp/project-memory.json'],
-  ['wiki', 'Markdown pages that can be searched, .omcp/wiki/'],
+  ['notepad', 'short working notes, .omcp/notepad.md'],
+  ['project_memory', 'facts and instructions, .omcp/project-memory.json'],
+  ['wiki', 'searchable Markdown pages, .omcp/wiki/'],
   ['shared_memory', 'messages between agents, .omcp/shared-memory/'],
-  ['trace', 'what happened in a session, step by step'],
+  ['trace', 'events of a session'],
   ['rules', 'project rules that apply to a file'],
-  ['pipeline', 'how far a job has come, from spec to plan to code'],
+  ['pipeline', 'progress from specification to plan to code'],
   ['plan', 'the plans in .omcp/plans/'],
 ];
 
@@ -210,9 +210,9 @@ export const CHECKS = {
   PLUGIN_AGENT_OK: { label: 'Plugin agent answers', prompt: true, text: 'The plugin’s reviewer agent gets a prompt and returns PLUGIN_AGENT_OK.', script: 'scripts/smoke-copilot-cli.sh' },
   default_auth: { label: 'Signed in', text: 'Cursor’s command-line agent is signed in.' },
   CURSOR_MODEL_AUTO_OK: { label: 'Model auto', text: 'Cursor’s command-line agent offers the model setting auto.' },
-  surface_visibility: { label: 'Files in place', text: 'The files visible in the repository are the ones that should be there.' },
-  state_contract: { label: 'Settings kept outside', text: 'Sign-in and model settings stay in the user’s own folder, outside the repository.' },
-  backbone_verify: { label: 'Basic files and wording', text: 'The basic files are complete, and a scan of the wording finds no claim that goes too far.' },
+  surface_visibility: { label: 'Files in place', text: 'The files in the repository match the inventory.' },
+  state_contract: { label: 'Settings kept outside', text: 'Sign-in and model settings are stored in the user folder.' },
+  backbone_verify: { label: 'Basic files', text: 'The basic files are complete and pass the documentation check.' },
   CURSOR_AGENT_OK: { label: 'Cursor agent answers', prompt: true, text: 'Cursor’s command-line agent gets a prompt and returns CURSOR_AGENT_OK.' },
 };
 const RUN_NAMES = {
@@ -226,7 +226,6 @@ export function readRuns() {
     host, repo: r.repo, sha: r.sha, time: r.timestamp, profile: r.profile, variant: r.variant,
     name: RUN_NAMES[`${r.profile}/${r.variant}`] ?? `${r.profile}/${r.variant}`,
     score: r.score, max: r.maxScore, threshold: r.thresholdScore, passed: r.passed, folder: r.sourcePath,
-    // The evidence texts stay in the data file: they are raw terminal output and can hold account names.
     checks: r.dimensions.map((d) => {
       const known = CHECKS[d.name] ?? { label: d.name, text: d.description };
       return { id: d.name, points: d.weight, required: d.required, passed: d.passed, skipped: !d.passed && !d.required, said: d.description, ...known };

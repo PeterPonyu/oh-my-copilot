@@ -30,7 +30,7 @@ const command = (s) => s.split('\n').map((l) => l.split(' ').map((w) => (w.lengt
 const copy = (what) => `<button type="button" class="copy" data-copy>Copy<span class="off"> ${esc(what)}</span></button>`;
 
 // ------------------------------------------------------------------------------------------------ frame
-const NAV = [['', 'oh-my-copilot'], ['#commands', 'Commands'], ['#first', 'First job'], ['#checks', 'Checks'], ['history/', 'History'], ['methodology/', 'Method'], [REPO, 'Code']];
+const NAV = [['', 'oh-my-copilot'], ['#commands', 'Commands'], ['#first', 'Example'], ['#checks', 'Benchmark'], ['history/', 'History'], ['methodology/', 'Method'], [REPO, 'Code']];
 
 // The two names are never broken at a hyphen.
 const whole = (html) => html.replace(/>[^<]+/g, (s) => (s.includes('://') ? s : s.replace(/oh-my-(?:copilot|cursor)(?!\.git)/g, '<n-b>$&</n-b>')));
@@ -58,7 +58,7 @@ ${path === '404.html' ? '<meta name="robots" content="noindex">' : `<link rel="c
 <meta property="og:image" content="${SITE}assets/oh-my-copilot-social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="oh-my-copilot: strips with ticks for the agents that each command calls">
+<meta property="og:image:alt" content="oh-my-copilot: commands in rows, with ticks for the agents that each command calls">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#cbd5dd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10161c" media="(prefers-color-scheme: dark)">
@@ -69,7 +69,7 @@ ${path === '404.html' ? '<meta name="robots" content="noindex">' : `<link rel="c
 <script src="${up}site.js" defer></script>
 </head>
 <body>
-<a class="to-main" href="#main">Skip to the text</a>
+<a class="to-main" href="#main">Skip to the content</a>
 <svg class="off" aria-hidden="true" width="0" height="0"><symbol id="tick0" viewBox="0 0 20 18"><path d="M2.6 10.4c1.8 1 3 2.4 4 4.4C8.700 9.800 12 5.300 17.600 2"/></symbol><symbol id="tick1" viewBox="0 0 20 18"><path d="M3 9.400c1.500 1.400 2.600 3 3.400 5.200C9 9.400 12.300 5.600 17 2.800"/></symbol><symbol id="tick2" viewBox="0 0 20 18"><path d="M2.300 11c1.700.6 3 1.900 4.200 3.900C8.400 10.500 11.900 6 18.100 3"/></symbol></svg>
 <header class="wrap top">
 <nav aria-label="Site">${nav}</nav>
@@ -79,7 +79,7 @@ ${path === '404.html' ? '<meta name="robots" content="noindex">' : `<link rel="c
 ${whole(body)}
 </main>
 <footer class="wrap foot">
-<p>oh-my-copilot by <a href="https://peterponyu.github.io/">Zeyu Fu</a>. <a href="${file('LICENSE')}">MIT licence</a>. <a href="${REPO}">Code on GitHub</a>. Sister project: <a href="${SISTER}">oh-my-cursor</a>.</p>
+<p>oh-my-copilot by <a href="https://peterponyu.github.io/">Zeyu Fu</a>. <a href="${file('LICENSE')}">MIT licence</a>. <a href="${REPO}">Code on GitHub</a>. Related: <a href="${SISTER}">oh-my-cursor</a>.</p>
 <p><a href="${REPO}/tree/site-2026-12">Earlier version of this site</a></p>
 </footer>
 </body>
@@ -110,7 +110,7 @@ ${agents}
 const commandBoard = `<div class="board" data-calls-board>
 <div class="heads">
 <div class="names">${columns.map((a) => `<button type="button" data-agent="${a.name}" data-text="${esc(a.text)}" data-by="${a.by.length}" aria-pressed="false"><span>${a.name}</span></button>`).join('')}</div>
-<div class="say" data-say aria-live="polite"><p>Choose an agent by its name to see which strips call it.</p></div>
+<div class="say" data-say aria-live="polite"><p>Select an agent to highlight the commands that call it.</p></div>
 </div>
 ${plugin.withAgents.map(([title, cs]) => `<section class="bay" data-fold><h3>${title}</h3><div class="rack">${cs.map((c) => strip(c, true)).join('\n')}</div></section>`).join('\n')}
 </div>`;
@@ -147,7 +147,7 @@ function checkBoard(link) {
   }).join('');
   const notes = Object.values(byId).map((c) => `<div data-for="${c.id}"${c.id === FIRST_CHECK ? '' : ' class="hid"'}><p><b>${c.label}</b> ${typed(c.text)}</p><p class="seen">${c.seen.map((s) => `<span>${s.run}: ${s.skipped ? 'skipped' : s.passed ? 'passed' : 'failed'}, ${s.points} points</span>`).join(' ')}</p></div>`).join('');
   return `<div class="checks" data-checks>
-<ul class="key"><li><i class="pass"></i>files, set-up, hooks</li><li><i class="pass prompt"></i>an agent answers a prompt</li><li><i class="skip"></i>skipped in this run</li><li>size of a box = its share of the points</li></ul>
+<ul class="key"><li><i class="pass"></i>files, set-up, hooks</li><li><i class="pass prompt"></i>agent answers a prompt</li><li><i class="skip"></i>skipped</li><li>box size: share of the points</li></ul>
 ${hosts}
 <div class="note" data-note aria-live="polite">${notes}</div>
 </div>`;
@@ -158,76 +158,76 @@ const named = plugin.withAgents.reduce((n, [, cs]) => n + cs.length, 0);
 const other = plugin.commands.length - named;
 const latest = runs.at(-1);
 const steps = [
-  ['First', '/omcp:deep-interview "build me a CLI that watches markdown files and hot-reloads a preview"', 'Asks questions until the idea is clear enough.', 'Writes <mark>the spec</mark> to <code>.omcp/specs/deep-interview-&lt;slug&gt;.md</code>'],
-  ['Then', '/omcp:ralplan', 'Planner, architect and critic work on <mark>the spec</mark> until they agree.', 'Writes <mark>the plan</mark> to <code>.omcp/plans/&lt;slug&gt;-plan.md</code>'],
-  ['Last', '/omcp:autopilot', 'Writes the code from <mark>the plan</mark> and tests it.', 'Leaves working code in your project'],
+  ['First', '/omcp:deep-interview "build me a CLI that watches markdown files and hot-reloads a preview"', 'Clarifies the requirements in an interview.', 'Writes <mark>the spec</mark> to <code>.omcp/specs/deep-interview-&lt;slug&gt;.md</code>'],
+  ['Then', '/omcp:ralplan', 'Planner, architect and critic develop a plan from <mark>the spec</mark>.', 'Writes <mark>the plan</mark> to <code>.omcp/plans/&lt;slug&gt;-plan.md</code>'],
+  ['Last', '/omcp:autopilot', 'Writes the code from <mark>the plan</mark> and tests it.', 'Result: tested code in the project'],
 ];
 
 const front = page({
   path: '',
   title: 'oh-my-copilot: commands and agents for GitHub Copilot CLI',
-  description: `A plugin for GitHub Copilot CLI: ${plugin.commands.length} commands that call ${plugin.agents.length} agents, ${plugin.hooks.length} hooks, ${plugin.toolCount} MCP tools. Which command calls whom, how to install it, its test runs.`,
+  description: `Plugin for GitHub Copilot CLI with ${plugin.commands.length} commands, ${plugin.agents.length} agents, ${plugin.hooks.length} hooks and ${plugin.toolCount} MCP tools: command reference, installation and benchmark runs.`,
   body: `<div class="wrap hero">
 <div>
 <h1>oh-my-copilot</h1>
-<p class="lead">A plugin for GitHub Copilot CLI. You type one command, and it calls the agents that the job needs: a planner, a critic, someone who writes the code, someone who checks it.</p>
+<p class="lead">A plugin for GitHub Copilot CLI. Each command calls the agents that a task requires, such as a planner, a critic, an executor and a verifier.</p>
 </div>
 <div class="get">
 <div class="slip"><pre><code>git clone ${REPO}.git
 cd oh-my-copilot
 copilot plugin install ./packages/copilot-cli-plugin</code></pre>${copy('the three install commands')}</div>
-<p>Installs ${plugin.commands.length} commands, ${plugin.agents.length} agents, ${plugin.hooks.length} hooks and an MCP server with ${plugin.toolCount} tools. Needs Copilot CLI and Node.js 22 or later. Version ${plugin.version}, MIT licence. <a href="#install">More on installing</a></p>
+<p>Installs ${plugin.commands.length} commands, ${plugin.agents.length} agents, ${plugin.hooks.length} hooks and an MCP server with ${plugin.toolCount} tools. Requires Copilot CLI and Node.js 22 or later. Version ${plugin.version}, MIT licence. <a href="#install">Installation</a></p>
 </div>
 </div>
 
 <section id="commands" class="wrap" aria-labelledby="h-commands">
-<div class="over"><h2 id="h-commands">Which agents a command calls</h2>
-<p>Each strip is one command, and a tick is an agent that its skill file names. Open a strip for its arguments, its agents and its files.</p></div>
+<div class="over"><h2 id="h-commands">Commands and agents</h2>
+<p>Each row is a command; ticks mark the agents that its skill file calls. An open row lists arguments, agents and files.</p></div>
 ${commandBoard}
-<p class="after">${named} of the ${plugin.commands.length} commands name their agents. ${alone.length ? `${list(alone.map((a) => `<a href="#a-${a.name}">${a.name}</a>`))} is the one agent that no command names. It delegates to the others by itself.` : ''}</p>
+<p class="after">${named} of the ${plugin.commands.length} commands call agents by name. ${alone.length ? `The orchestrator ${list(alone.map((a) => `<a href="#a-${a.name}">${a.name}</a>`))} delegates to the other agents.` : ''}</p>
 </section>
 
 <section id="first" class="wrap" aria-labelledby="h-first">
-<div class="over"><h2 id="h-first">A first job in three commands</h2>
-<p>The example from the plugin’s own README, from an idea to working code. Start <code>copilot</code> in a project and type each command by itself, without a sentence around it.</p></div>
+<div class="over"><h2 id="h-first">Example: from idea to code</h2>
+<p>Three commands, entered one after another in a <code>copilot</code> session in the project folder.</p></div>
 <ol class="chain">
 ${steps.map(([when, cmd, what, leaves]) => `<li><span class="when">${when}</span><div class="slip"><div class="ask"><code>${command(cmd)}</code>${copy(cmd.split(' ')[0])}</div><p class="does">${what}</p><p class="leaves">${leaves}</p></div></li>`).join('\n')}
 </ol>
-<p class="after">The file <code>.omcp/state/pipeline-state.json</code> shows at any time how far the job has come. <code>/omcp:cancel --all</code> stops everything that is still running.</p>
+<p class="after">Progress is recorded in <code>.omcp/state/pipeline-state.json</code>. <code>/omcp:cancel --all</code> stops all running modes.</p>
 </section>
 
 <section id="checks" class="wrap" aria-labelledby="h-checks">
-<div class="over"><h2 id="h-checks">Five test runs, two plugins</h2>
-<p>oh-my-copilot and its sister project oh-my-cursor test themselves with checklists of their own. On ${day(latest.time)} these ran ${word(runs.length)} times, twice without prompts to an agent. Choose a check to read what it asks for. Times are in UTC.</p></div>
+<div class="over"><h2 id="h-checks">Benchmark runs</h2>
+<p>${Word(runs.length)} runs of oh-my-copilot and oh-my-cursor on ${day(latest.time)}, times in UTC. The two plugins have separate checklists and point scales. Select a check for its description.</p></div>
 ${checkBoard('methodology/')}
-<p class="after">The runs without prompts leave out the magenta checks and therefore stop at ${list(runs.filter((r) => r.score < r.max).map((r) => r.score))} points. The two projects have different checklists, so their totals cannot be weighed against each other, and they say nothing about which assistant writes better code. <a href="methodology/">How the checks are scored</a> and <a href="history/">the five runs in order of time</a>.</p>
+<p class="after">Runs without prompts skip the magenta checks and reach ${list(runs.filter((r) => r.score < r.max).map((r) => r.score))} points. <a href="methodology/">Scoring method</a>, <a href="history/">run history</a>.</p>
 </section>
 
 <section id="others" class="wrap" aria-labelledby="h-others">
-<div class="over"><h2 id="h-others">The other ${other} commands</h2>
-<p>These name no agents in their files. ${plugin.onlySkills.length ? `One more skill, ${list(plugin.onlySkills.map((s) => `<a href="${inPlugin(`skills/${s}/SKILL.md`)}">${s}</a>`))}, has no command: it is the list of agents and tools that Copilot loads when it needs it.` : ''}</p></div>
+<div class="over"><h2 id="h-others">Further commands</h2>
+<p>${other} commands without named agents. ${plugin.onlySkills.length ? `The skill ${list(plugin.onlySkills.map((s) => `<a href="${inPlugin(`skills/${s}/SKILL.md`)}">${s}</a>`))} is a list of agents and tools that Copilot loads when needed.` : ''}</p></div>
 ${otherCommands}
 </section>
 
 <section id="agents" class="wrap" aria-labelledby="h-agents">
-<div class="over"><h2 id="h-agents">The ${plugin.agents.length} agents</h2>
-<p>To ask one directly, name it with the prefix: <code>copilot --agent 'omcp:reviewer' -p "Review this repo"</code></p></div>
+<div class="over"><h2 id="h-agents">Agents</h2>
+<p>Direct call: <code>copilot --agent 'omcp:reviewer' -p "Review this repo"</code></p></div>
 <div class="agents">
 ${plugin.roles.map(([title, as]) => `<section class="role" data-fold><h3>${title}</h3><ul>${as.map((a) => `<li id="a-${a.name}"><p><a href="${inPlugin(`agents/${a.name}.agent.md`)}">${a.name}</a> ${typed(a.text)}</p>${a.by.length ? `<p class="by"><span class="off">Called by </span>${a.by.map((c) => `<a href="#c-${c}">${c}</a>`).join(' ')}</p>` : ''}</li>`).join('\n')}</ul></section>`).join('\n')}
 </div>
 </section>
 
 <section id="hooks" class="wrap" aria-labelledby="h-hooks">
-<div class="over"><h2 id="h-hooks">${plugin.hooks.length} hooks</h2>
-<p>Small scripts that Copilot CLI runs by itself. Their logs are in <code>.copilot-hooks/</code> in your project.</p></div>
+<div class="over"><h2 id="h-hooks">Hooks</h2>
+<p>Scripts that Copilot CLI runs at session events. Logs: <code>.copilot-hooks/</code> in the project.</p></div>
 <dl class="hooks">
 ${plugin.hooks.map((h) => `<div><dt><a href="${inPlugin(h.script)}">${h.event}</a></dt><dd>${typed(h.text)}</dd></div>`).join('\n')}
 </dl>
 </section>
 
 <section id="tools" class="wrap" aria-labelledby="h-tools">
-<div class="over"><h2 id="h-tools">${plugin.toolCount} MCP tools</h2>
-<p>One server, already bundled, with which the agents keep notes and state between sessions. The files are in <code>.omcp/</code> in your project.</p></div>
+<div class="over"><h2 id="h-tools">MCP tools</h2>
+<p>A bundled server with ${plugin.toolCount} tools stores notes and state between sessions in <code>.omcp/</code> in the project.</p></div>
 <dl class="tools">
 ${plugin.tools.map((t) => `<div><dt>${t.family.replace('_', ' ')} <span>${typed(t.text)}</span></dt><dd>${t.list.map((n) => `<code>${n}</code>`).join(' ')}</dd></div>`).join('\n')}
 </dl>
@@ -235,22 +235,22 @@ ${plugin.tools.map((t) => `<div><dt>${t.family.replace('_', ' ')} <span>${typed(
 
 <div class="wrap two">
 <section id="install" aria-labelledby="h-install">
-<h2 id="h-install">Installing</h2>
-<p>You need <code>git</code>, <code>node</code> 22 or later and GitHub Copilot CLI (<code>copilot</code>). The MCP server is a single file in the plugin, so there is nothing to install with <code>npm</code>.</p>
+<h2 id="h-install">Installation</h2>
+<p>Requirements: <code>git</code>, <code>node</code> 22 or later and GitHub Copilot CLI (<code>copilot</code>). The MCP server is bundled with the plugin.</p>
 <div class="slip"><pre><code>git clone ${REPO}.git
 cd oh-my-copilot
 copilot plugin install ./packages/copilot-cli-plugin</code></pre>${copy('the three install commands')}</div>
-<p>Then check that the plugin is in place. The last line should read <code>Result: PASS</code>.</p>
+<p>Check of the installation; the last line is <code>Result: PASS</code>.</p>
 <div class="slip one"><pre><code>bash scripts/check-install-state.sh</code></pre>${copy('the check command')}</div>
-<p>Copilot CLI may warn that installing from a local path is deprecated. The plugin still installs; it is not in a marketplace yet. <a href="${file('docs/installation.md')}">Installation guide, with help when something fails</a></p>
+<p>Copilot CLI may show a deprecation notice for local paths; the installation continues. <a href="${file('docs/installation.md')}">Installation guide and troubleshooting</a></p>
 </section>
 <section id="scope" aria-labelledby="h-scope">
-<h2 id="h-scope">What it is made for</h2>
-<p>The plugin works in Copilot CLI, the assistant in the terminal, and uses what Copilot CLI offers: agents, typed commands, hooks and MCP. Copilot in an editor, the cloud agent and the SDK are outside its scope. <a href="${file('docs/known-limitations.md')}">Known limits</a></p>
-<p>For the Cursor editor there is a sister project, <a href="${SISTER}">oh-my-cursor</a>. The two are separate plugins with their own agents, skills and checks.</p>
+<h2 id="h-scope">Scope</h2>
+<p>The plugin is made for Copilot CLI, the assistant in the terminal, and uses its agents, typed commands, hooks and MCP support. <a href="${file('docs/known-limitations.md')}">Known limitations</a></p>
+<p>Plugin for the Cursor editor: <a href="${SISTER}">oh-my-cursor</a>.</p>
 <h3 id="documents">Documents</h3>
 <ul class="docs">
-${[['README', 'README.md'], ['Quick start', 'docs/quick-start.md'], ['Usage', 'docs/usage.md'], ['How the three steps hand over', 'docs/plugin-internal/orchestration.md'], ['State: what is kept where', 'docs/state-contract.md'], ['Hooks', 'docs/hook-surface.md'], ['Benchmark docs', 'docs/benchmark-status.md'], ['How to run the benchmark', 'benchmark/README.md'], ['Changes', 'packages/copilot-cli-plugin/CHANGELOG.md'], ['References', 'docs/references.md']].map(([n, p]) => `<li><a href="${file(p)}">${n}</a></li>`).join('')}
+${[['README', 'README.md'], ['Quick start', 'docs/quick-start.md'], ['Usage', 'docs/usage.md'], ['Orchestration', 'docs/plugin-internal/orchestration.md'], ['State files', 'docs/state-contract.md'], ['Hooks', 'docs/hook-surface.md'], ['Benchmark docs', 'docs/benchmark-status.md'], ['Benchmark guide', 'benchmark/README.md'], ['Changelog', 'packages/copilot-cli-plugin/CHANGELOG.md'], ['References', 'docs/references.md']].map(([n, p]) => `<li><a href="${file(p)}">${n}</a></li>`).join('')}
 </ul>
 </section>
 </div>`,
@@ -275,26 +275,24 @@ const rail = `<div class="scale" aria-hidden="true"><svg viewBox="0 0 100 100" p
 <path d="M52 0V100"/>
 ${runs.map((r, i) => `<path class="lead-line" d="M52 ${at(sec(r.time)).toFixed(2)}L100 ${((i + 0.5) / runs.length * 100).toFixed(2)}"/>`).join('')}
 </svg>${minutes.map((s) => `<b style="top:${at(s).toFixed(2)}%">${new Date(s * 1000).toISOString().slice(11, 16)}</b>`).join('')}${runs.map((r) => `<i style="top:${at(sec(r.time)).toFixed(2)}%"></i>`).join('')}</div>`;
-// The folder with the records is linked where it holds no names of accounts.
 const records = (r) => (r.host === 'copilot' ? `<a href="${REPO}/tree/${manifest.repos.find((x) => x.repo === r.repo).sourceSha}/${r.folder}">Records</a>` : '');
 const perHost = (h) => runs.filter((r) => r.host === h);
 const span = sec(latest.time) - sec(runs[0].time);
-const later = Math.round((sec(manifest.generatedAt) - sec(latest.time)) / 60);
 const pair = ['copilot', 'cursor'].map((h) => { const [p, v] = manifest.captureSkew.comparisonPair[h].split('/'); return runs.find((r) => r.host === h && r.profile === p && r.variant === v); });
 if (span > 120) throw new Error('the text of the history page says "within two minutes"');
 
 const history = page({
   path: 'history/',
-  title: `Five runs on ${day(latest.time)} | oh-my-copilot`,
-  description: `When oh-my-copilot and oh-my-cursor went through their checklists on ${day(latest.time)}: time, score, commit and record of each of the ${word(runs.length)} runs.`,
+  title: `Benchmark runs on ${day(latest.time)} | oh-my-copilot`,
+  description: `Benchmark runs of oh-my-copilot and oh-my-cursor on ${day(latest.time)}: time, score, commit and record of each run.`,
   body: `<div class="wrap page-head">
-<h1>${Word(runs.length)} runs on ${day(latest.time)}</h1>
-<p class="lead">oh-my-copilot went through its checklists ${word(perHost('copilot').length)} times and oh-my-cursor through its own ${perHost('cursor').length === 2 ? 'twice' : `${word(perHost('cursor').length)} times`}, all within two minutes. The rail on the left is drawn to scale. Each time is the end of a run, in UTC.</p>
+<h1>Benchmark runs on ${day(latest.time)}</h1>
+<p class="lead">${Word(perHost('copilot').length)} runs of oh-my-copilot and ${word(perHost('cursor').length)} of oh-my-cursor within two minutes. Times: end of the run, UTC.</p>
 </div>
 
 <section class="wrap" aria-labelledby="h-runs">
 <h2 id="h-runs" class="off">The runs in order of time</h2>
-<ul class="key"><li><i class="pass"></i>files, set-up, hooks</li><li><i class="pass prompt"></i>an agent answers a prompt</li><li><i class="skip"></i>skipped in this run</li><li>width of a box = its share of the points</li></ul>
+<ul class="key"><li><i class="pass"></i>files, set-up, hooks</li><li><i class="pass prompt"></i>agent answers a prompt</li><li><i class="skip"></i>skipped</li><li>box width: share of the points</li></ul>
 <div class="rail">
 ${rail}
 <ol class="runs">
@@ -303,18 +301,18 @@ ${runs.map((r) => `<li><div class="ran"><time datetime="${r.time}">${clock(r.tim
 </div>
 <div class="rail later">
 <div class="scale" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="gap" d="M52 0V100"/><path class="lead-line" d="M52 100H100"/></svg><i></i></div>
-<div class="ran"><time datetime="${manifest.generatedAt}">${clock(manifest.generatedAt)}</time><p class="whose"><b>Collected</b> ${Math.floor(later / 60)} hours ${later % 60} minutes later: ${manifest.repos.map((x) => `${word(x.recordCount)} records of ${x.repo}`).join(' and ')} are put into the data files of this site. <a href="${file('apps/cross-host-benchmark-site/generated/manifest.json')}">List of the files</a></p></div>
+<div class="ran"><time datetime="${manifest.generatedAt}">${clock(manifest.generatedAt)}</time><p class="whose"><b>Collected</b> ${manifest.repos.map((x) => `${word(x.recordCount)} records of ${x.repo}`).join(' and ')}. <a href="${file('apps/cross-host-benchmark-site/generated/manifest.json')}">Data files</a></p></div>
 </div>
 </section>
 
 <div class="wrap two">
 <section aria-labelledby="h-pair">
-<h2 id="h-pair">The two runs with every check</h2>
-<p>${pair.map((r) => `“${r.name}” of ${r.repo} reached ${r.score} of ${r.max} points`).join(', and ')}. They ended ${manifest.captureSkew.seconds} seconds apart. The lists behind them are different, so the two totals are shown side by side and not weighed against each other. <a href="../methodology/#compare">Why</a></p>
+<h2 id="h-pair">Runs with all checks</h2>
+<p>${pair.map((r) => `“${r.name}” of ${r.repo}: ${r.score} of ${r.max} points`).join('; ')}. The runs ended ${manifest.captureSkew.seconds} seconds apart. <a href="../methodology/#compare">Comparability</a></p>
 </section>
 <section aria-labelledby="h-later">
 <h2 id="h-later">Later runs</h2>
-<p>The checklists of oh-my-copilot have grown since then, and with them the number of points. <a href="${file('docs/benchmark-status.md')}">Present lists and their results</a> and <a href="${file('benchmark/results/history.md')}">every run in the repository</a></p>
+<p><a href="${file('docs/benchmark-status.md')}">Current checklists and results</a>, <a href="${file('benchmark/results/history.md')}">all runs in the repository</a></p>
 </section>
 </div>`,
 });
@@ -327,7 +325,7 @@ for (const r of runs) {
 const example = runs[0];
 const exampleForm = forms.find((f) => f.runs.includes(example));
 const sumRow = (r, name, test, total) => `<div role="row" class="r calc" style="--r:${r}"><span role="rowheader" class="run">${name}</span>${example.checks.map((c, i) => `<span role="cell" class="q" style="--i:${i + 1}">${test(c) ? c.points : '<span aria-hidden="true">–</span><span class="off">none</span>'}</span>`).join('')}<span role="cell" class="sum"><b>${total}</b></span></div>`;
-const reading = checkForm({ ...exampleForm, runs: [example] }, '').replace('class="form"', 'class="form reading"').replace(/<\/div>$/, `${sumRow(2, 'Points reached', (c) => c.passed, example.score)}${sumRow(3, 'Points needed', (c) => c.required, example.threshold)}</div>`);
+const reading = checkForm({ ...exampleForm, runs: [example] }, '').replace('class="form"', 'class="form reading"').replace(/<\/div>$/, `${sumRow(2, 'Points reached', (c) => c.passed, example.score)}${sumRow(3, 'Points required', (c) => c.required, example.threshold)}</div>`);
 
 const FORM_WORD = { quick: 'Quick', full: 'Full', backbone: 'Points' };
 function checkTable(host) {
@@ -339,61 +337,60 @@ function checkTable(host) {
   const sha = fs[0].runs[0].sha;
   const scripts = ids.some((id) => byId[id].script);
   return `<table class="list" role="table"><caption>${HOSTS[host].title} <span>${fs.map((f) => (fs.length > 1 ? `${f.profile} list ${f.max} points` : `${f.max} points`)).join(', ')}</span></caption>
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Check</th><th role="columnheader" scope="col">What it asks</th>${scripts ? '<th role="columnheader" scope="col">Script</th>' : ''}${fs.map((f) => `<th role="columnheader" scope="col" class="num">${FORM_WORD[f.profile]}</th>`).join('')}</tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Check</th><th role="columnheader" scope="col">Requirement</th>${scripts ? '<th role="columnheader" scope="col">Script</th>' : ''}${fs.map((f) => `<th role="columnheader" scope="col" class="num">${FORM_WORD[f.profile]}</th>`).join('')}</tr></thead>
 <tbody role="rowgroup">${ids.map((id) => { const c = byId[id]; return `<tr role="row" id="${id}"><th role="rowheader" scope="row"><i class="pass${c.prompt ? ' prompt' : ''}" aria-hidden="true"></i>${c.label}</th><td role="cell" class="asks">${typed(c.text)}</td>${scripts ? `<td role="cell" class="src">${c.script ? `<a href="${REPO}/blob/${sha}/${c.script}">${c.script.split('/').pop()}</a>` : ''}</td>` : ''}${fs.map((f) => { const x = f.checks.find((k) => k.id === id); return `<td role="cell" class="num" data-l="${fs.length > 1 ? f.profile : 'points'}">${x ? x.points : '–'}</td>`; }).join('')}</tr>`; }).join('\n')}</tbody></table>`;
 }
 const run3 = [
-  ['The quick list without prompts', './benchmark/quick_test.sh --variant vanilla'],
-  ['The quick list with prompts', './benchmark/quick_test.sh --run-agent-smoke --variant enhanced'],
-  ['The full list with prompts', './benchmark/run_full_comparison.sh --run-agent-smoke --variant enhanced'],
+  ['Quick list without prompts', './benchmark/quick_test.sh --variant vanilla'],
+  ['Quick list with prompts', './benchmark/quick_test.sh --run-agent-smoke --variant enhanced'],
+  ['Full list with prompts', './benchmark/run_full_comparison.sh --run-agent-smoke --variant enhanced'],
 ];
 const both = (name, f) => `<tr><th scope="row">${name}</th>${manifest.repos.map((x) => `<td>${f(x)}</td>`).join('')}</tr>`;
 const tested = (repo) => runs.find((r) => r.repo === repo).sha;
 
 const method = page({
   path: 'methodology/',
-  title: 'How the checks are run and scored | oh-my-copilot',
-  description: 'The checks of oh-my-copilot and oh-my-cursor one by one, how points are added up, when a run passes, and why the two totals are not compared.',
+  title: 'Benchmark method | oh-my-copilot',
+  description: 'Benchmark method of oh-my-copilot and oh-my-cursor: list of checks, points, scoring rule, data and commands.',
   body: `<div class="wrap page-head">
-<h1>How the checks are run and scored</h1>
-<p class="lead">A script goes through a list of checks. A check that passes earns its points, and the sum is the score of the run.</p>
+<h1>Benchmark method</h1>
+<p class="lead">A script runs a list of checks. Each passed check earns its points, and the sum is the score of the run.</p>
 </div>
 
 <section class="wrap" id="score" aria-labelledby="h-score">
-<div class="over"><h2 id="h-score">One strip and its sum</h2>
-<p>The first run, ${example.repo}’s ${example.profile} list. The checks that send a prompt to an agent were skipped, and a run of this kind does not need them.</p></div>
+<div class="over"><h2 id="h-score">Scoring</h2>
+<p>Example: first run, ${example.profile} list of ${example.repo}. Checks with a prompt to an agent are optional in this run.</p></div>
 ${reading}
-<p class="after">A run passes when it reaches the points it needs and none of the checks it needs has failed. A run with prompts needs every check. All ${word(runs.length)} runs passed.</p>
+<p class="after">A run passes when all required checks pass. In runs with prompts, every check is required. All ${word(runs.length)} runs passed.</p>
 </section>
 
 <section class="wrap" id="list" aria-labelledby="h-list">
-<div class="over"><h2 id="h-list">The ${Object.keys(byId).length} checks</h2>
-<p>A magenta mark means that an agent has to answer a prompt; the blue ones look at files, set-up and hooks. The scripts are linked as they were on the day of the runs.</p></div>
+<div class="over"><h2 id="h-list">Checks</h2>
+<p>Magenta: an agent answers a prompt. Blue: files, set-up and hooks. The scripts are linked at the tested commit.</p></div>
 ${checkTable('copilot')}
 ${checkTable('cursor')}
 </section>
 
 <div class="wrap two">
 <section id="compare" aria-labelledby="h-compare">
-<h2 id="h-compare">Why the totals are not compared</h2>
-<p>Each project is tested by its own scripts, with its own list and its own points. A 100 on one list and a 120 on the other therefore say only that each project passed its own checks.</p>
-<p>The data file has three labels for this: ${list(manifest.comparisonPolicy.allowedComparabilityClasses.map((x) => (x === manifest.comparisonPolicy.currentPairingClass ? `<b>${x}</b>` : x)))}. All pairs on this site carry the middle one: they may be reported side by side, and nothing more. The checks test the plugins. How well a model writes code is not measured.</p>
+<h2 id="h-compare">Comparability</h2>
+<p>Each project has its own scripts, checks and points. The totals belong to separate scales and are reported side by side.</p>
+<p>Labels in the data file: ${list(manifest.comparisonPolicy.allowedComparabilityClasses.map((x) => (x === manifest.comparisonPolicy.currentPairingClass ? `<b>${x}</b>` : x)))}. The label in bold applies to the runs on this site. The checks cover the plugins, not the quality of generated code.</p>
 </section>
 <section id="data" aria-labelledby="h-data">
-<h2 id="h-data">Where the numbers come from</h2>
+<h2 id="h-data">Data</h2>
 <table class="facts"><thead><tr><td></td>${manifest.repos.map((x) => `<th scope="col">${x.repo}</th>`).join('')}</tr></thead><tbody>
-${both('Commit that was tested', (x) => `<a href="${commit(x.repo, tested(x.repo))}">${tested(x.repo)}</a>`)}
-${both('Commit with the records', (x) => (x.repo === 'oh-my-copilot' ? `<a href="${commit(x.repo, x.sourceSha)}">${x.sourceSha}</a>` : x.sourceSha))}
-${both('Repository when they were collected', (x) => `${x.workspaceSha}`)}
+${both('Tested commit', (x) => `<a href="${commit(x.repo, tested(x.repo))}">${tested(x.repo)}</a>`)}
+${both('Commit at collection', (x) => `${x.workspaceSha}`)}
 ${both('Records', (x) => x.recordCount)}
 </tbody></table>
-<p>Both keep their runs in <code>${manifest.repos[0].historyPath}</code>. A script, <code>${manifest.generator.script.split('/').pop().replace(/\.py$/, '')}</code> version ${manifest.generator.version}, collected them at ${clock(manifest.generatedAt)} UTC on ${day(manifest.generatedAt)}. Before this site is published, <a href="${file('scripts/validate-cross-host-benchmark-data.mjs')}">another one</a> checks that the <a href="${file('apps/cross-host-benchmark-site/generated/manifest.json')}">data files</a> are complete and agree with each other.</p>
+<p>Source: <code>${manifest.repos[0].historyPath}</code> in both repositories, collected with <code>${manifest.generator.script.split('/').pop().replace(/\.py$/, '')}</code> version ${manifest.generator.version} at ${clock(manifest.generatedAt)} UTC on ${day(manifest.generatedAt)}. <a href="${file('apps/cross-host-benchmark-site/generated/manifest.json')}">Data files</a>, <a href="${file('scripts/validate-cross-host-benchmark-data.mjs')}">validation script</a></p>
 </section>
 </div>
 
 <section class="wrap" id="run" aria-labelledby="h-run">
-<div class="over"><h2 id="h-run">Running the checks yourself</h2>
-<p>The commands work in a clone of oh-my-copilot. The runs with prompts need a Copilot CLI that is signed in. The lists have grown since April, so a run today has other totals; the <a href="${file('benchmark/README.md')}">benchmark guide</a> has the present ones.</p></div>
+<div class="over"><h2 id="h-run">Commands</h2>
+<p>The commands run in a clone of oh-my-copilot. Runs with prompts require a signed-in Copilot CLI. Current checklists: <a href="${file('benchmark/README.md')}">benchmark guide</a>.</p></div>
 <div class="three">
 ${run3.map(([name, cmd]) => `<div><h3>${name}</h3><div class="slip one"><pre><code>${command(cmd)}</code></pre>${copy('the command')}</div></div>`).join('\n')}
 </div>
@@ -408,10 +405,10 @@ const lost = page({
   title: 'Page not found | oh-my-copilot',
   description: 'There is no page at this address of the oh-my-copilot site.',
   body: `<div class="wrap page-head">
-<h1>There is no page here</h1>
+<h1>Page not found</h1>
 <div class="lost"><span class="cmd">404</span><span class="nope">not found</span></div>
-<p class="lead">The address may be mistyped. These exist:</p>
-<ul class="ways"><li><a href="${new URL(SITE).pathname}">oh-my-copilot</a>: commands, agents, hooks, tools, how to install it</li><li><a href="${new URL(SITE).pathname}history/">History</a>: the ${word(runs.length)} runs of ${day(latest.time)}</li><li><a href="${new URL(SITE).pathname}methodology/">Method</a>: the checks one by one and how they are scored</li></ul>
+<p class="lead">There is no page at this address. Pages of this site:</p>
+<ul class="ways"><li><a href="${new URL(SITE).pathname}">oh-my-copilot</a>: commands, agents, hooks, tools and installation</li><li><a href="${new URL(SITE).pathname}history/">History</a>: benchmark runs on ${day(latest.time)}</li><li><a href="${new URL(SITE).pathname}methodology/">Method</a>: checks and scoring</li></ul>
 </div>`,
 });
 // The addresses of the earlier site had no slash at the end: /history and /methodology.

@@ -1,15 +1,15 @@
 # Website of oh-my-copilot
 
-The source of <https://peterponyu.github.io/oh-my-copilot/>: plain pages, written by one script. There is nothing to install.
+Source of <https://peterponyu.github.io/oh-my-copilot/>: static pages written by one script, without dependencies.
 
 ```bash
 npm run build   # writes out/
 npm test        # builds, then compares the pages with the data and the plugin's files
 ```
 
-To look at it, serve `out/` under the address it has on GitHub Pages, or open `out/index.html` in a browser.
+Preview: open `out/index.html` in a browser.
 
-| File | What it holds |
+| File | Content |
 | --- | --- |
 | `build.mjs` | the texts and the frame of all pages |
 | `data.mjs` | reads the plugin's files (`packages/copilot-cli-plugin/`) and the recorded runs (`generated/`); short wordings for commands, agents, hooks, tools and checks |

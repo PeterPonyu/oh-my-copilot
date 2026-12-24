@@ -24,7 +24,7 @@
         "weight": 20,
         "required": true,
         "passed": true,
-        "evidence": "\u2713 Logged in as fuzeyu09@gmail.com\nCURSOR_AUTH_OK\nok: default Cursor auth is available\nCURSOR_MODEL_AUTO_OK\nok: cursor-agent exposes the auto model\nok: cursor config auth user is fuzeyu09@gmail.com\nok: cursor config default model is default"
+        "evidence": "\u2713 Logged in as <account>\nCURSOR_AUTH_OK\nok: default Cursor auth is available\nCURSOR_MODEL_AUTO_OK\nok: cursor-agent exposes the auto model\nok: cursor config auth user is <account>\nok: cursor config default model is default"
       },
       {
         "name": "CURSOR_MODEL_AUTO_OK",
@@ -32,7 +32,7 @@
         "weight": 15,
         "required": true,
         "passed": true,
-        "evidence": "\u2713 Logged in as fuzeyu09@gmail.com\nCURSOR_AUTH_OK\nok: default Cursor auth is available\nCURSOR_MODEL_AUTO_OK\nok: cursor-agent exposes the auto model\nok: cursor config auth user is fuzeyu09@gmail.com\nok: cursor config default model is default"
+        "evidence": "\u2713 Logged in as <account>\nCURSOR_AUTH_OK\nok: default Cursor auth is available\nCURSOR_MODEL_AUTO_OK\nok: cursor-agent exposes the auto model\nok: cursor config auth user is <account>\nok: cursor config default model is default"
       },
       {
         "name": "surface_visibility",
@@ -48,7 +48,7 @@
         "weight": 20,
         "required": true,
         "passed": true,
-        "evidence": "ok: .gitignore blocks speculative Cursor state files\nok: user-level Cursor auth/model state is stored outside the repo: ~/.cursor/cli-config.json\nok: cursor auth user is fuzeyu09@gmail.com\nok: cursor default model is default\nok: Cursor state contract validation complete"
+        "evidence": "ok: .gitignore blocks speculative Cursor state files\nok: user-level Cursor auth/model state is stored outside the repo: ~/.cursor/cli-config.json\nok: cursor auth user is <account>\nok: cursor default model is default\nok: Cursor state contract validation complete"
       },
       {
         "name": "backbone_verify",
@@ -98,7 +98,7 @@
         "weight": 20,
         "required": true,
         "passed": true,
-        "evidence": "\u2713 Logged in as fuzeyu09@gmail.com\nCURSOR_AUTH_OK\nok: default Cursor auth is available\nCURSOR_MODEL_AUTO_OK\nok: cursor-agent exposes the auto model\nok: cursor config auth user is fuzeyu09@gmail.com\nok: cursor config default model is default"
+        "evidence": "\u2713 Logged in as <account>\nCURSOR_AUTH_OK\nok: default Cursor auth is available\nCURSOR_MODEL_AUTO_OK\nok: cursor-agent exposes the auto model\nok: cursor config auth user is <account>\nok: cursor config default model is default"
       },
       {
         "name": "CURSOR_MODEL_AUTO_OK",
@@ -106,7 +106,7 @@
         "weight": 15,
         "required": true,
         "passed": true,
-        "evidence": "\u2713 Logged in as fuzeyu09@gmail.com\nCURSOR_AUTH_OK\nok: default Cursor auth is available\nCURSOR_MODEL_AUTO_OK\nok: cursor-agent exposes the auto model\nok: cursor config auth user is fuzeyu09@gmail.com\nok: cursor config default model is default"
+        "evidence": "\u2713 Logged in as <account>\nCURSOR_AUTH_OK\nok: default Cursor auth is available\nCURSOR_MODEL_AUTO_OK\nok: cursor-agent exposes the auto model\nok: cursor config auth user is <account>\nok: cursor config default model is default"
       },
       {
         "name": "surface_visibility",
@@ -122,7 +122,7 @@
         "weight": 20,
         "required": true,
         "passed": true,
-        "evidence": "ok: .gitignore blocks speculative Cursor state files\nok: user-level Cursor auth/model state is stored outside the repo: ~/.cursor/cli-config.json\nok: cursor auth user is fuzeyu09@gmail.com\nok: cursor default model is default\nok: Cursor state contract validation complete"
+        "evidence": "ok: .gitignore blocks speculative Cursor state files\nok: user-level Cursor auth/model state is stored outside the repo: ~/.cursor/cli-config.json\nok: cursor auth user is <account>\nok: cursor default model is default\nok: Cursor state contract validation complete"
       },
       {
         "name": "backbone_verify",

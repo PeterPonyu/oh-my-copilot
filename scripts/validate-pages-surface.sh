@@ -68,11 +68,11 @@ grep -q '>Benchmark docs<' "$OUT/index.html" \
 grep -q '>References<' "$OUT/index.html" \
   || fail "front page must keep the References link"
 grep -q 'https://peterponyu.github.io/oh-my-cursor/' "$OUT/index.html" \
-  || fail "front page must link to the sister project oh-my-cursor"
-grep -q 'cannot be weighed against each other' "$OUT/index.html" \
-  || fail "front page must say that the totals of the two projects are not compared"
+  || fail "front page must link to oh-my-cursor"
+grep -q 'separate checklists' "$OUT/index.html" \
+  || fail "front page must name the separate checklists"
 for label in outcome-comparable reporting-comparable not-comparable; do
   grep -q "$label" "$OUT/methodology/index.html" \
     || fail "methodology page must name the class $label"
 done
-log "pages keep their addresses, links, sister project and the limits of the comparison"
+log "addresses and links of the pages"
