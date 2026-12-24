@@ -221,7 +221,7 @@ function collectRepoHarvest(repoRoot, repoName, evaluationGlob) {
       comparabilityClass: currentComparabilityClass,
       comparabilityNote: comparabilityNote(repoName, evaluation),
       harvestTimestamp: harvestedAt,
-      dimensions: evaluation.dimensions,
+      dimensions: JSON.parse(JSON.stringify(evaluation.dimensions).replace(/[\w.%+-]+@[\w.-]+\.[a-z]{2,}/gi, "<account>")),
       provenance: {
         historyPath: relativeDisplay(historyPath, repoRoot),
         evaluationPath: relativeDisplay(evaluationPath, repoRoot),
